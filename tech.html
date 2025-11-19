@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Products - YourBrand</title>
+    <meta name="description" content="Discover cutting-edge tech products at YourBrand. Shop wireless earbuds, smart watches, laptops, and more with premium quality and competitive prices.">
+    <meta name="keywords" content="tech, gadgets, electronics, wireless earbuds, smart watch, laptop, headphones, speaker">
+    <meta property="og:title" content="Tech Products - YourBrand">
+    <meta property="og:description" content="Cutting-edge gadgets and accessories for the modern lifestyle.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+    <meta property="og:url" content="https://yourbrand.com/tech.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap">
+    <style>
+        /* Global Styles - Updated Color Scheme */
+        :root {
+            --bg-900: #000000;   /* page background */
+            --bg-800: #0E0F12;   /* surface panels */
+            --bg-700: #19212E;   /* card backgrounds */
+            --text-100: #FFFFFF; /* primary text */
+            --text-300: #C9D1D9; /* secondary text */
+            --accent-600: #0EA6DC; /* active */
+            --accent-500: #19C2FF; /* brand cyan */
+            --accent-400: #44D2FF; /* hover */
+            --accent-dark: #0D3B57; /* deep blue accent */
+            --shadow: 0 4px 12px rgba(13, 59, 87, 0.3);
+            --glow: 0 0 0 3px rgba(25, 194, 255, 0.28), 0 0 24px rgba(25, 194, 255, 0.25);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-300);
+            line-height: 1.6;
+            background-color: var(--bg-900);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(25, 194, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(13, 59, 87, 0.1) 0%, transparent 20%);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-100);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--accent-500);
+            color: #03141A;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-400);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-500);
+            border: 1px solid var(--accent-500);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-500);
+            color: #03141A;
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            color: var(--text-100);
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-500);
+        }
+        
+        .section-title p {
+            color: var(--text-300);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--bg-900) 0%, var(--accent-dark) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(25, 194, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-100);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent-500);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-500);
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid var(--accent-500);
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+        
+        .main-nav li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-300);
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .main-nav a:hover {
+            color: var(--accent-500);
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-500);
+            transition: var(--transition);
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        .main-nav a i {
+            margin-right: 8px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icon {
+            margin-left: 1.2rem;
+            font-size: 1.2rem;
+            color: var(--text-300);
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-icon:hover {
+            color: var(--accent-500);
+        }
+        
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-500);
+            color: #03141A;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .login-text {
+            margin-left: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        #login-icon {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Tech Section */
+        .tech-section {
+            padding: 6rem 0;
+        }
+        
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: linear-gradient(135deg, var(--bg-700) 0%, var(--bg-800) 100%);
+            color: var(--text-100);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(25, 194, 255, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(25, 194, 255, 0.2);
+            border-color: rgba(25, 194, 255, 0.3);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-500);
+            color: #03141A;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-500);
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            margin-bottom: 1.5rem;
+            color: var(--text-300);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="c:\Users\user\Downloads\yourbrand_logo.png" alt="YourBrand Logo">
+                Your<span>Brand</span>
+            </a>
+
+            <ul class="main-nav">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="fashion.html"><i class="fas fa-tshirt"></i> Fashion</a></li>
+                <li><a href="tech.html"><i class="fas fa-laptop"></i> Tech</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="https://www.instagram.com/yourr_brandshop/" class="nav-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <div class="nav-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tech Section -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tech Products</h2>
+                <p>Cutting-edge gadgets and accessories</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds">
+                        <span class="product-tag">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3 class="product-title">Wireless Pro Earbuds</h3>
+                            <button class="wishlist-btn" data-product="Wireless Pro Earbuds">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-price">$129.99</div>
+                        <p class="product-description">Premium sound quality with noise cancellation and 24h battery life.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Wireless Pro Earbuds" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Smart Watch" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3 class="product-title">Smart Fitness Watch</h3>
+                            <button class="wishlist-btn" data-product="Smart Fitness Watch">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-price">$199.99</div>
+                        <p class="product-description">Track your health metrics with this advanced smartwatch with heart rate monitoring.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Smart Fitness Watch" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Headphones">
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Noise Cancelling Headphones</h3>
+                        <div class="product-price">$159.99</div>
+                        <p class="product-description">Immerse yourself in music with these comfortable over-ear headphones.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Noise Cancelling Headphones" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Portable Speaker">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3 class="product-title">Bluetooth Portable Speaker</h3>
+                            <button class="wishlist-btn" data-product="Bluetooth Portable Speaker">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-price">$89.99</div>
+                        <p class="product-description">Powerful sound in a compact, waterproof design. Perfect for outdoor adventures.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Bluetooth Portable Speaker" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Laptop">
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3 class="product-title">Ultra-Thin Laptop</h3>
+                            <button class="wishlist-btn" data-product="Ultra-Thin Laptop">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-price">$1,299.99</div>
+                        <p class="product-description">Powerful performance in a sleek design. Perfect for work and entertainment.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Ultra-Thin Laptop" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wireless Mouse">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h3 class="product-title">Ergonomic Wireless Mouse</h3>
+                            <button class="wishlist-btn" data-product="Ergonomic Wireless Mouse">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-price">$49.99</div>
+                        <p class="product-description">Comfortable design with precision tracking for all-day productivity.</p>
+                        <div class="product-actions">
+                            <a href="https://wa.me/96181619585?text=Hi! I want to buy Ergonomic Wireless Mouse" class="btn btn-primary whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Instant Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>

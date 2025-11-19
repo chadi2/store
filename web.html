@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Brand Name] - Fashion & Tech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4a90e2;
+            --secondary: #6bb6ff;
+            --accent: #5dade2;
+            --light: #e8f4f8;
+            --dark: #2c5f8d;
+            --success: #5dade2;
+            --fashion-bg: #f0f8ff;
+            --fashion-accent: #7eb3d6;
+            --tech-bg: #1e3a5f;
+            --tech-accent: #64b5f6;
+            --shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+        
+        .main-nav li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .main-nav a:hover {
+            color: var(--accent);
+        }
+        
+        .main-nav a i {
+            margin-right: 8px;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icon {
+            margin-left: 1.2rem;
+            font-size: 1.2rem;
+            color: var(--dark);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-icon:hover {
+            color: var(--accent);
+        }
+        
+        .cart-count,
+        .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-text {
+            margin-left: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        #login-icon {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Scrolling Banner Section */
+        .scrolling-banner {
+            background: linear-gradient(135deg, #4a90e2 0%, #2c5f8d 100%);
+            padding: 5rem 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-track {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .banner-content {
+            display: inline-block;
+        }
+        
+        .banner-text {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Section Toggle */
+        .section-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 3rem auto;
+            max-width: 500px;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .toggle-btn:first-child.active {
+            background: var(--fashion-accent);
+        }
+        
+        .toggle-btn:last-child.active {
+            background: var(--tech-accent);
+        }
+        
+        /* Product Sections */
+        .product-section {
+            display: none;
+            padding: 4rem 0;
+        }
+        
+        .product-section.active {
+            display: block;
+        }
+        
+        /* Fashion Section */
+        .fashion-section {
+            background: var(--fashion-bg);
+        }
+        
+        .fashion-section .section-title h2::after {
+            background: var(--fashion-accent);
+        }
+        
+        /* Tech Section */
+        .tech-section {
+            background: var(--tech-bg);
+            color: white;
+        }
+        
+        .tech-section .section-title h2 {
+            color: white;
+        }
+        
+        .tech-section .section-title h2::after {
+            background: var(--tech-accent);
+        }
+        
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .tech-section .product-card {
+            background: #1e1e1e;
+            color: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .tech-section .product-price {
+            color: var(--tech-accent);
+        }
+        
+        .product-description {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .tech-section .product-description {
+            color: #ccc;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1010;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+        
+        .cart-modal.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-items {
+            padding: 1rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+            padding: 0 1rem;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .cart-item-remove {
+            color: #999;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .cart-item-remove:hover {
+            color: var(--accent);
+        }
+        
+        .cart-summary {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkout-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-nav {
+                display: none;
+            }
+            
+            .scrolling-banner {
+                padding: 4rem 0;
+                min-height: 300px;
+            }
+            
+            .banner-text {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cart-modal {
+                width: 320px;
+            }
+            
+            .scrolling-banner {
+                padding: 3rem 0;
+                min-height: 250px;
+            }
+            
+            .banner-text {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .toggle-btn {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .scrolling-banner {
+                padding: 2rem 0;
+                min-height: 200px;
+            }
+            
+            .banner-text {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-star"></i>Your<span>Brand</span>
+            </a>
+            
+            <ul class="main-nav">
+                <li><a href="web.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="fashion.html"><i class="fas fa-tshirt"></i> Fashion</a></li>
+                <li><a href="tech.html"><i class="fas fa-laptop"></i> Tech</a></li>
+                <li><a href="#"><i class="fas fa-newspaper"></i> Blog</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-icon" id="wishlist-icon">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </div>
+                <div class="nav-icon" id="login-icon">
+                    <i class="fas fa-user"></i>
+                    <span class="login-text">Login</span>
+                </div>
+                <div class="nav-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Scrolling Banner Section -->
+    <section class="scrolling-banner">
+        <div class="banner-track">
+            <div class="banner-content">
+                <h1 class="banner-text">🚀 We cover all Beirut with POS system</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Toggle -->
+    <div class="container">
+        <div class="section-toggle">
+            <div class="toggle-btn active" data-section="fashion">
+                <i class="fas fa-tshirt"></i> Fashion Sale
+            </div>
+            <div class="toggle-btn" data-section="tech">
+                <i class="fas fa-laptop"></i> Tech Sale
+            </div>
+        </div>
+    </div>
+
+    <!-- Fashion Sale Section -->
+    <section class="product-section fashion-section active" id="fashion-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fashion Sale</h2>
+                <p>Don't miss out on these amazing fashion deals!</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Sale Product 1 - Fashion -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Urban T-Shirt">
+                        <span class="product-tag">50% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Urban Graphic T-Shirt</h3>
+                        <div class="product-price">$19.99 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$39.99</span></div>
+                        <p class="product-description">Premium cotton t-shirt with unique graphic print. Comfortable and stylish.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #f8f9fa;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 2 - Fashion -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Denim Jacket">
+                        <span class="product-tag">40% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Vintage Denim Jacket</h3>
+                        <div class="product-price">$47.99 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$79.99</span></div>
+                        <p class="product-description">Classic denim jacket with a modern fit. Perfect for layering in any season.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #f8f9fa;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 3 - Fashion -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Jogger Pants">
+                        <span class="product-tag">35% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Essential Jogger Pants</h3>
+                        <div class="product-price">$32.49 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$49.99</span></div>
+                        <p class="product-description">Comfortable and stylish jogger pants with tapered fit and adjustable cuffs.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #f8f9fa;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 4 - Fashion -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Hoodie">
+                        <span class="product-tag">30% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Oversized Street Hoodie</h3>
+                        <div class="product-price">$45.49 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$64.99</span></div>
+                        <p class="product-description">Cozy oversized hoodie with front pocket and adjustable drawstrings.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #f8f9fa;">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Sale Section -->
+    <section class="product-section tech-section" id="tech-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tech Sale</h2>
+                <p>Amazing deals on cutting-edge technology!</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Sale Product 1 - Tech -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds">
+                        <span class="product-tag">30% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Wireless Pro Earbuds</h3>
+                        <div class="product-price">$90.99 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$129.99</span></div>
+                        <p class="product-description">Premium sound quality with noise cancellation and 24h battery life.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #333; color: white;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 2 - Tech -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Headphones">
+                        <span class="product-tag">25% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Noise Cancelling Headphones</h3>
+                        <div class="product-price">$119.99 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$159.99</span></div>
+                        <p class="product-description">Immerse yourself in music with these comfortable over-ear headphones.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #333; color: white;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 3 - Tech -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Smart Watch">
+                        <span class="product-tag">20% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Smart Fitness Watch</h3>
+                        <div class="product-price">$159.99 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$199.99</span></div>
+                        <p class="product-description">Track your health metrics with this advanced smartwatch with heart rate monitoring.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #333; color: white;">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sale Product 4 - Tech -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Portable Speaker">
+                        <span class="product-tag">35% OFF</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Bluetooth Portable Speaker</h3>
+                        <div class="product-price">$58.49 <span style="text-decoration: line-through; color: #999; font-size: 1rem;">$89.99</span></div>
+                        <p class="product-description">Powerful sound in a compact, waterproof design. Perfect for outdoor adventures.</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary">Add to Cart</button>
+                            <button class="btn" style="background: #333; color: white;">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Your Cart (3)</h3>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <!-- Cart Item 1 -->
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Urban T-Shirt">
+                </div>
+                <div class="cart-item-info">
+                    <h4 class="cart-item-title">Urban Graphic T-Shirt</h4>
+                    <div class="cart-item-price">$39.99</div>
+                    <div>Size: M | Qty: 1</div>
+                </div>
+                <div class="cart-item-remove">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <!-- Cart Item 2 -->
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds">
+                </div>
+                <div class="cart-item-info">
+                    <h4 class="cart-item-title">Wireless Pro Earbuds</h4>
+                    <div class="cart-item-price">$129.99</div>
+                    <div>Color: Black | Qty: 1</div>
+                </div>
+                <div class="cart-item-remove">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <!-- Cart Item 3 -->
+            <div class="cart-item">
+                <div class="cart-item-image">
+                    <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Jogger Pants">
+                </div>
+                <div class="cart-item-info">
+                    <h4 class="cart-item-title">Essential Jogger Pants</h4>
+                    <div class="cart-item-price">$49.99</div>
+                    <div>Size: L | Qty: 1</div>
+                </div>
+                <div class="cart-item-remove">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span>$219.97</span>
+            </div>
+            <div class="checkout-buttons">
+                <button class="btn btn-primary">Proceed to Checkout</button>
+                <button class="btn" style="background: #f8f9fa;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Your Brand</h3>
+                    <p>Where style meets innovation. We offer the latest in fashion and technology for the modern lifestyle.</p>
+                    <div class="social-links" style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#" style="color: white;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Fashion Collection</a></li>
+                        <li><a href="#">Tech Products</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale Items</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Tech City</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@yourbrand.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Your Brand. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle between Fashion and Tech sections
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+        const productSections = document.querySelectorAll('.product-section');
+        
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and sections
+                toggleButtons.forEach(btn => btn.classList.remove('active'));
+                productSections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = button.getAttribute('data-section') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+        
+        // Shopping cart functionality
+        const cartIcon = document.getElementById('cart-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        
+        cartIcon.addEventListener('click', () => {
+            cartModal.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        overlay.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.product-actions .btn-primary');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Get product info
+                const productCard = button.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                const productPrice = productCard.querySelector('.product-price').textContent;
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                
+                // Show confirmation
+                alert(`${productName} added to cart!`);
+                
+                // Open cart (optional)
+                // cartModal.classList.add('open');
+                // overlay.classList.add('active');
+            });
+        });
+        
+        // Remove items from cart
+        const removeButtons = document.querySelectorAll('.cart-item-remove');
+        removeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const cartItem = button.closest('.cart-item');
+                cartItem.remove();
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                cartCount.textContent = parseInt(cartCount.textContent) - 1;
+                
+                // Update total (simplified)
+                alert('Item removed from cart');
+            });
+        });
+    </script>
+</body>
+</html>
